@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Donbori - Cuisine Japonaise Authentique</title>
+  <style>
+    /* Styles généraux */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f9f5f0;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* En-tête */
+    header {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    
+    .logo {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    .tagline {
+      font-size: 1.2rem;
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+    
+    /* Navigation */
+    nav {
+      background-color: #8B0000;
+      padding: 1rem 0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .nav-links {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+    }
+    
+    .nav-links li {
+      margin: 0 1.5rem;
+    }
+    
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+    }
+    
+    .nav-links a:hover {
+      color: #FFD700;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Section principale */
+    .hero {
+      padding: 4rem 0;
+      text-align: center;
+    }
+    
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: #8B0000;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+    
+    /* Section menu */
+    .menu-section {
+      padding: 3rem 0;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      margin: 2rem 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      color: #8B0000;
+      position: relative;
+    }
+    
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 3px;
+      background: #8B0000;
+      margin: 10px auto;
+    }
+    
+    .menu-category {
+      margin-bottom: 3rem;
+    }
+    
+    .category-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e0e0e0;
+      color: #333;
+    }
+    
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    
+    .menu-item {
+      background: #f9f5f0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .menu-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+    
+    .menu-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .item-description {
+      padding: 1.5rem;
+    }
+    
+    .item-description p {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+    
+    .price {
+      font-weight: bold;
+      color: #8B0000;
+      font-size: 1.2rem;
+    }
+    
+    /* Pied de page */
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+    
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    
+    .footer-section {
+      flex: 1;
+      min-width: 250px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #FFD700;
+    }
+    
+    .footer-section p, .footer-section a {
+      color: #ddd;
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    
+    .footer-section a:hover {
+      color: #FFD700;
+    }
+    
+    .copyright {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #555;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .nav-links li {
+        margin: 0.5rem 0;
+      }
+      
+      .menu-items {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- En-tête -->
+  <header>
+    <div class="container">
+      <div class="logo">Restaurant Donbori</div>
+      <div class="tagline">Saveurs authentiques du Japon</div>
+    </div>
+  </header>
+  
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <ul class="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#reservations">Réservations</a></li>
+        <li><a href="#commandes">Commandes</a></li>
+        <li><a href="#menu">Notre Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  <!-- Contenu principal -->
+  <main class="container">
+    <!-- Section d'accueil -->
+    <section id="accueil" class="hero">
+      <h2>Bienvenue chez Donbori</h2>
+      <p>Votre destination culinaire incontournable ! Savourez nos plats locaux et internationaux, préparés avec amour et passion. Découvrez notre sélection de saveurs exotiques et notre hospitalité chaleureuse. Venez partager un moment délicieux avec nous !</p>
+    </section>
+    
+    <!-- Section menu -->
+    <section id="menu" class="menu-section">
+      <h2 class="section-title">Notre Menu</h2>
+      
+      <!-- Catégorie Pizzas -->
+      <div class="menu-category">
+        <h3 class="category-title">Pizzas</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <img src="/0bbc7f8893b630538bc4de00879f1cae.jpg" alt="Pizza aux champignons asiatiques">
+            <div class="item-description">
+              <p>Pizza aux champignons asiatiques et sauce spéciale</p>
+              <span class="price">14,90 €</span>
+            </div>
+          </div>
+          
+          <div class="menu-item">
+            <img src="/a55b74ffd3053bd670d08a02c638368c.jpg" alt="Pizza fromage français">
+            <div class="item-description">
+              <p>Pizza au fromage français artisanal et herbes fraîches</p>
+              <span class="price">16,50 €</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Catégorie Burgers -->
+      <div class="menu-category">
+        <h3 class="category-title">Burgers</h3>
+        <div class="menu-items">
+          <div class="menu-item">
+            <img src="/efd1ab4b55f460cd93a174e139a0da96.jpg" alt="Burger gourmet">
+            <div class="item-description">
+              <p>Burger gourmet avec viande wagyu et légumes frais</p>
+              <span class="price">18,90 €</span>
+            </div>
+          </div>
+          
+          <div class="menu-item">
+            <img src="/fe037c8dd8aec9454e3d18dec692435d.jpg" alt="Burger spécial">
+            <div class="item-description">
+              <p>Burger spécial avec notre sauce signature et bacon croustillant</p>
+              <span class="price">17,50 €</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Pied de page -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Horaires d'ouverture</h3>
+          <p>Lundi - Vendredi: 11h30 - 22h00</p>
+          <p>Samedi - Dimanche: 12h00 - 23h00</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Nous contacter</h3>
+          <p>123 Rue de la Gastronomie, 75001 Paris</p>
+          <p>Téléphone: 01 23 45 67 89</p>
+          <p>Email: contact@donbori.fr</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Suivez-nous</h3>
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2023 Restaurant Donbori. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
